@@ -21,11 +21,11 @@ const gamesRouter = require('./routes/games');
 app.use('/api/games', gamesRouter);
 
 // Serve frontend (React build)
-app.use(express.static(path.join(__dirname, '../game-management/build')));
+app.use(express.static(path.join(__dirname, 'build')));
 
 // ✅ Use regex for catch-all (Express 5 fix)
 app.get(/.*/, (req, res) => {
-  res.sendFile(path.join(__dirname, '../game-management/build', 'index.html'));
+  res.sendFile(path.join(__dirname, 'build', 'index.html'));
 });
 
 // Start server
