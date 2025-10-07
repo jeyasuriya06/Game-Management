@@ -1,11 +1,13 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:5000/api/games';
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001/api/v1/games';
+
+
 
 export const fetchGames = () => async (dispatch) => {
   dispatch({ type: 'FETCH_GAMES_REQUEST' });
   try {
-    const response = await axios.get(API_URL);
+    const response = await axios.get(`${API_URL}`);
     dispatch({ type: 'FETCH_GAMES_SUCCESS', payload: response.data });
   } catch (error) {
     dispatch({ type: 'FETCH_GAMES_FAILURE', payload: error.message });
